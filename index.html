@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>UP TRADING LEAGUE</title>
+
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+
+<style>
+:root{--bg:#080b12;--panel:#111827;--line:#263247;--gold:#e9bd62;--blue:#3988ff;--green:#18c784;--red:#ff5368}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f7fb;font-family:Arial,sans-serif}
+header{padding:20px 14px;text-align:center;background:linear-gradient(120deg,#111827,#17243b);border-bottom:1px solid var(--line)}
+h1{margin:0;color:var(--gold);font-size:27px;letter-spacing:2px}
+.sub{color:#aebbd0;margin-top:7px;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:13px 0}
+h2{font-size:17px;margin:0 0 13px;color:var(--gold)}
+h3{font-size:14px;margin:0 0 8px}
+input,select{width:100%;padding:12px;background:#080e19;color:white;border:1px solid #35445c;border-radius:9px;margin:5px 0 12px;font-size:15px}
+button{padding:11px 14px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+.primary{background:var(--gold);color:#111}
+.blue{background:var(--blue);color:white}
+.buy{background:var(--green);color:#06150f}
+.sell{background:var(--red);color:white}
+.muted{color:#9ba9bd;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#0b1220;border:1px solid var(--line);padding:13px;border-radius:11px}
+.stat small{color:#9ba9bd;display:block;margin-bottom:7px}
+.stat strong{font-size:18px}
+.chartbox{height:540px;min-height:400px;overflow:hidden;border-radius:10px;background:#080b12}
+tv-advanced-chart{display:block;width:100%;height:100%}
+.card{background:#0b1220;border:1px solid var(--line);padding:13px;border-radius:11px;margin:9px 0}
+.good{color:var(--green)}.bad{color:var(--red)}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px 7px;border-bottom:1px solid var(--line);text-align:left}
+#message{padding:10px;border-radius:8px;margin-top:8px;font-size:13px}
+footer{text-align:center;color:#718096;padding:25px;font-size:12px}
+@media(max-width:600px){h1{font-size:22px}.chartbox{height:480px}.grid{grid-template-columns:1fr}main{padding:9px}}
+</style>
+</head>
+
+<body>
+<header>
+<h1>UP TRADING LEAGUE</h1>
+<div class="sub">PRIVATE 2-PLAYER PAPER TRADING COMPETITION</div>
+</header>
+
+<main>
+<section id="loginPanel" class="panel">
+<h2>PLAYER LOGIN</h2>
+<p class="muted">Login using your registered player email and password.</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button class="primary" id="loginBtn">LOGIN</button>
+<div id="loginMessage" class="muted"></div>
+</section>
+
+<section id="app" class="hidden">
+<div class="panel">
+<div class="row">
+<div>
+<h2 id="welcome">Welcome</h2>
+<div class="muted">7-Day League • Virtual Money Only</div>
+</div>
+<button class="blue" id="logoutBtn">LOG OUT</button>
+</div>
+</div>
+
+<div class="grid">
+<div class="stat"><small>YOUR VIRTUAL BALANCE</small><strong id="balance">₹10,00,000</strong></div>
+<div class="stat"><small>PORTFOLIO VALUE</small><strong id="portfolioValue">₹10,00,000</strong></div>
+<div class="stat"><small>OPEN P/L</small><strong id="openPL">₹0</strong></div>
+<div class="stat"><small>TOTAL EQUITY</small><strong id="equity">₹10,00,000</strong></div>
+</div>
+
+<div class="panel">
+<h2>ADVANCED MARKET CHART</h2>
+<div class="row">
+<select id="symbol">
+<option value="BSE:SENSEX">BSE Sensex</option>
+<option value="NSE:NIFTY">Nifty 50</option>
+<option value="NSE:BANKNIFTY">Bank Nifty</option>
+<option value="NSE:RELIANCE">Reliance</option>
+<option value="NSE:TCS">TCS</option>
+<option value="NSE:INFY">Infosys</option>
+<option value="NSE:HDFCBANK">HDFC Bank</option>
+<option value="NSE:ICICIBANK">ICICI Bank</option>
+<option value="MCX:GOLD1!">Gold Futures</option>
+<option value="MCX:SILVER1!">Silver Futures</option>
+<option value="MCX:NATURALGAS1!">Natural Gas Futures</option>
+</select>
+<select id="interval">
+<option value="1">1 Minute</option>
+<option value="5" selected>5 Minutes</option>
+<option value="15">15 Minutes</option>
+<option value="60">1 Hour</option>
+<option value="D">1 Day</option>
+</select>
+</div>
+<div class="chartbox" id="chartBox">
+<tv-advanced-chart id="tvChart" symbol="BSE:SENSEX" interval="5" theme="dark" timezone="Asia/Kolkata" autosize="true" allow-symbol-change="true" hide-top-toolbar="false" hide-side-toolbar="false" show-drawing-toolbar="true" hide-volume="false"></tv-advanced-chart>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="blue" id="fullBtn">FULLSCREEN CHART</button>
+<button class="blue" id="rotateBtn">LANDSCAPE MODE</button>
+</div>
+<p class="muted">Chart data is provided by TradingView. Availability and delays depend on the exchange and data provider.</p>
+</div>
+
+<div class="panel">
+<h2>PLACE PAPER TRADE</h2>
+<label class="muted">Selected instrument</label>
+<input id="tradeSymbol" value="BSE:SENSEX" readonly>
+<div class="grid">
+<div><label class="muted">Entry / Sell Price (₹)</label><input id="price" type="number" min="0.01" step="0.01" placeholder="Enter price"></div>
+<div><label class="muted">Quantity</label><input id="quantity" type="number" min="1" step="1" placeholder="Enter quantity"></div>
+</div>
+<div class="row">
+<button class="buy" id="buyBtn">BUY</button>
+<button class="sell" id="sellBtn">SELL</button>
+</div>
+<div id="tradeMessage" class="muted"></div>
+<p class="muted">Paper trading only. Prices are entered manually for practice; no real order is sent to any exchange.</p>
+</div>
+
+<div class="panel">
+<h2>MY OPEN POSITIONS</h2>
+<div id="positions"><p class="muted">No open positions yet.</p></div>
+</div>
+
+<div class="panel">
+<h2>TRADE HISTORY</h2>
+<div id="history"><p class="muted">No trades yet.</p></div>
+</div>
+
+<div class="panel">
+<h2>LEAGUE LEADERBOARD</h2>
+<div id="leaderboard">Loading players...</div>
+</div>
+</section>
+</main>
+
+<footer>UP TRADING LEAGUE • Learn • Practice • Improve<br>All balances and trades are virtual.</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,runTransaction,collection,addDoc,getDocs,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCHj2Lsp59he2TB0xOmbFFUie8rwDn-5mg",
+ authDomain:"up-trading-league-68d7a.firebaseapp.com",
+ projectId:"up-trading-league-68d7a",
+ storageBucket:"up-trading-league-68d7a.firebasestorage.app",
+ messagingSenderId:"650230356914",
+ appId:"1:650230356914:web:a37e287449e35574a8a2ab"
+};
+
+const appFirebase=initializeApp(firebaseConfig);
+const auth=getAuth(appFirebase);
+const db=getFirestore(appFirebase);
+
+const PLAYERS={
+ "31CLyDv0z1Xq18k57fEcBD7W0le2":"Umam",
+ "aRHgTcQuAucuJm41eAyGCH05T613":"Prashant"
+};
+const START_BALANCE=1000000;
+let currentUser=null;
+let currentData=null;
+
+const $=id=>document.getElementById(id);
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const userRef=uid=>doc(db,"users",uid);
+
+function message(id,text,error=false){
+ $(id).textContent=text;
+ $(id).style.color=error?"#ff5368":"#18c784";
+}
+
+$("loginBtn").onclick=async()=>{
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){message("loginMessage","Enter your email and password.",true);return}
+ $("loginBtn").disabled=true;
+ try{await signInWithEmailAndPassword(auth,email,password)}
+ catch(e){message("loginMessage",e.message,true)}
+ $("loginBtn").disabled=false;
+};
+
+$("logoutBtn").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  currentUser=null;currentData=null;
+  $("loginPanel").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  return;
+ }
+ if(!PLAYERS[user.uid]){
+  await signOut(auth);
+  message("loginMessage","This account is not registered as a league player.",true);
+  return;
+ }
+ currentUser=user;
+ const ref=userRef(user.uid);
+ const snap=await getDoc(ref);
+ if(!snap.exists()){
+  await setDoc(ref,{displayName:PLAYERS[user.uid],balance:START_BALANCE,positions:{},createdAt:serverTimestamp()});
+ }else{
+  await setDoc(ref,{displayName:PLAYERS[user.uid],balance:START_BALANCE,positions:{}},{merge:true});
+  // Existing balance and positions are preserved by Firestore merge.
+ }
+ $("loginPanel").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("welcome").textContent="WELCOME, "+PLAYERS[user.uid].toUpperCase();
+ await refreshAll();
+});
+
+async function refreshAll(){
+ if(!currentUser)return;
+ const snap=await getDoc(userRef(currentUser.uid));
+ currentData=snap.data()||{};
+ currentData.positions=currentData.positions||{};
+ renderSummary();
+ renderPositions();
+ await renderHistory();
+ await renderLeaderboard();
+}
+
+function totals(data){
+ const positions=data.positions||{};
+ let value=0,pl=0;
+ for(const p of Object.values(positions)){
+  const qty=Number(p.quantity||0),entry=Number(p.averagePrice||0),mark=Number(p.markPrice||entry);
+  value+=qty*mark;pl+=qty*(mark-entry);
+ }
+ return {value,pl,equity:Number(data.balance||0)+value};
+}
+
+function renderSummary(){
+ const t=totals(currentData);
+ $("balance").textContent=money(currentData.balance);
+ $("portfolioValue").textContent=money(t.value);
+ $("openPL").textContent=(t.pl>=0?"+":"")+money(t.pl);
+ $("openPL").className=t.pl>=0?"good":"bad";
+ $("equity").textContent=money(t.equity);
+}
+
+function renderPositions(){
+ const positions=currentData.positions||{};
+ const entries=Object.entries(positions);
+ if(!entries.length){$("positions").innerHTML='<p class="muted">No open positions yet.</p>';return}
+ $("positions").innerHTML=entries.map(([symbol,p])=>{
+  const qty=Number(p.quantity||0),entry=Number(p.averagePrice||0),mark=Number(p.markPrice||entry);
+  const pl=qty*(mark-entry),pct=entry?((mark-entry)/entry)*100:0;
+  return `<div class="card">
+   <h3>${safe(symbol)}</h3>
+   <div class="grid">
+    <div><small class="muted">Quantity</small><br>${qty}</div>
+    <div><small class="muted">Average Entry</small><br>${money(entry)}</div>
+    <div><small class="muted">Mark Price</small><br>${money(mark)}</div>
+    <div><small class="muted">Trade Value</small><br>${money(qty*entry)}</div>
+   </div>
+   <p class="${pl>=0?"good":"bad"}"><b>Open P/L: ${pl>=0?"+":""}${money(pl)} (${pct.toFixed(2)}%)</b></p>
+   <div class="row">
+    <button class="blue" data-chart="${safe(symbol)}">OPEN CHART</button>
+    <button class="blue" data-mark="${safe(symbol)}">UPDATE MARK PRICE</button>
+   </div>
+  </div>`;
+ }).join("");
+ document.querySelectorAll("[data-chart]").forEach(b=>b.onclick=()=>{
+  $("symbol").value=b.dataset.chart;$("symbol").dispatchEvent(new Event("change"));
+  window.scrollTo({top:$("chartBox").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"});
+ });
+ document.querySelectorAll("[data-mark]").forEach(b=>b.onclick=()=>updateMark(b.dataset.mark));
+}
+
+async function updateMark(symbol){
+ const value=Number(prompt("Enter latest practice mark price for "+symbol));
+ if(!Number.isFinite(value)||value<=0)return;
+ try{
+  await runTransaction(db,async tx=>{
+   const ref=userRef(currentUser.uid),snap=await tx.get(ref);
+   const data=snap.data(),positions=data.positions||{};
+   if(!positions[symbol])throw new Error("Position not found");
+   positions[symbol].markPrice=value;
+   tx.update(ref,{positions});
+  });
+  await refreshAll();
+ }catch(e){alert(e.message)}
+}
+
+async function placeTrade(side){
+ const symbol=$("symbol").value;
+ const price=Number($("price").value),qty=Number($("quantity").value);
+ if(!Number.isFinite(price)||price<=0||!Number.isInteger(qty)||qty<=0){
+  message("tradeMessage","Enter a valid price and whole-number quantity.",true);return;
+ }
+ const value=price*qty;
+ try{
+  await runTransaction(db,async tx=>{
+   const ref=userRef(currentUser.uid),snap=await tx.get(ref);
+   if(!snap.exists())throw new Error("Player profile missing");
+   const data=snap.data(),positions={...(data.positions||{})};
+   let balance=Number(data.balance||0);
+   if(side==="BUY"){
+    if(balance<value)throw new Error("Insufficient virtual balance");
+    const old=positions[symbol]||{quantity:0,averagePrice:0,markPrice:price};
+    const oldQty=Number(old.quantity||0),newQty=oldQty+qty;
+    const avg=((oldQty*Number(old.averagePrice||0))+value)/newQty;
+    positions[symbol]={quantity:newQty,averagePrice:avg,markPrice:price,openedAt:old.openedAt||new Date().toISOString()};
+    balance-=value;
+   }else{
+    const old=positions[symbol];
+    if(!old||Number(old.quantity||0)<qty)throw new Error("Not enough units in this open position to sell");
+    balance+=value;
+    const remaining=Number(old.quantity)-qty;
+    if(remaining===0)delete positions[symbol];
+    else positions[symbol]={...old,quantity:remaining,markPrice:price};
+   }
+   tx.update(ref,{balance,positions});
+  });
+  await addDoc(collection(db,"users",currentUser.uid,"trades"),{
+   symbol,side,price,quantity:qty,value,createdAt:serverTimestamp(),time:new Date().toISOString()
+  });
+  message("tradeMessage",side+" practice trade completed successfully.");
+  $("price").value="";$("quantity").value="";
+  await refreshAll();
+ }catch(e){message("tradeMessage",e.message,true)}
+}
+
+$("buyBtn").onclick=()=>placeTrade("BUY");
+$("sellBtn").onclick=()=>placeTrade("SELL");
+
+$("symbol").onchange=()=>{
+ const symbol=$("symbol").value;
+ $("tradeSymbol").value=symbol;
+ $("tvChart").setAttribute("symbol",symbol);
+};
+$("interval").onchange=()=>$("tvChart").setAttribute("interval",$("interval").value);
+
+async function renderHistory(){
+ const area=$("history");
+ try{
+  const q=query(collection(db,"users",currentUser.uid,"trades"),orderBy("createdAt","desc"),limit(30));
+  const snap=await getDocs(q);
+  if(snap.empty){area.innerHTML='<p class="muted">No trades yet.</p>';return}
+  area.innerHTML=snap.docs.map(d=>{
+   const t=d.data();
+   return `<div class="card">
+    <b class="${t.side==="BUY"?"good":"bad"}">${safe(t.side)}</b> • ${safe(t.symbol)}
+    <p class="muted">${safe(t.time||"")}</p>
+    Price: ${money(t.price)} • Quantity: ${safe(t.quantity)}<br>
+    Trade Value: ${money(t.value)}
+   </div>`;
+  }).join("");
+ }catch(e){area.textContent="History could not be loaded: "+e.message}
+}
+
+async function renderLeaderboard(){
+ const names=Object.entries(PLAYERS);
+ const results=[];
+ for(const [uid,name] of names){
+  try{
+   const snap=await getDoc(userRef(uid));
+   const data=snap.data()||{balance:START_BALANCE,positions:{}};
+   const t=totals(data);
+   results.push({name,equity:t.equity,balance:Number(data.balance||0),pl:t.pl});
+  }catch(e){results.push({name,equity:0,balance:0,pl:0})}
+ }
+ results.sort((a,b)=>b.equity-a.equity);
+ $("leaderboard").innerHTML=results.map((p,i)=>`
+  <div class="card">
+   <b>#${i+1} ${safe(p.name)}</b>
+   <div class="grid" style="margin-top:10px">
+    <div><small class="muted">Total Equity</small><br><b>${money(p.equity)}</b></div>
+    <div><small class="muted">Virtual Cash</small><br>${money(p.balance)}</div>
+   </div>
+  </div>`).join("");
+}
+
+$("fullBtn").onclick=async()=>{
+ const box=$("chartBox");
+ try{
+  if(!document.fullscreenElement)await box.requestFullscreen();
+  else await document.exitFullscreen();
+ }catch(e){alert("Fullscreen is not supported by this browser.")}
+};
+
+$("rotateBtn").onclick=async()=>{
+ try{
+  if(screen.orientation&&screen.orientation.lock){
+   await screen.orientation.lock("landscape");
+   alert("Landscape requested. Rotate your phone if needed.");
+  }else alert("Turn on Auto-rotate in your phone settings.");
+ }catch(e){alert("Enable Auto-rotate on your phone, then rotate it sideways.")}
+};
+</script>
+</body>
+                                                                                                                                           </html>
+
